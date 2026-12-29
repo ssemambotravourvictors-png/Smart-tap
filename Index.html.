@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartTap | Grand Horizon Hotel</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #102b46;
+      color: white;
+      text-align: center;
+      padding: 35px 15px;
+    }
+
+    header h1 {
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    .tagline {
+      color: #d9e8f5;
+    }
+
+    .hero {
+      padding: 35px 20px;
+      text-align: center;
+      background: white;
+    }
+
+    .hero h2 {
+      color: #102b46;
+      margin-bottom: 10px;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .section {
+      background: white;
+      padding: 22px;
+      margin-bottom: 18px;
+      border-radius: 12px;
+      box-shadow: 0 3px 12px #0000000d;
+    }
+
+    .section h2 {
+      color: #102b46;
+      margin-bottom: 12px;
+    }
+
+    .item {
+      padding: 10px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .item:last-child {
+      border-bottom: none;
+    }
+
+    .button {
+      display: inline-block;
+      background: #d49b38;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 7px;
+      text-decoration: none;
+      margin-top: 12px;
+      font-weight: bold;
+    }
+
+    footer {
+      background: #102b46;
+      color: white;
+      text-align: center;
+      padding: 22px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Grand Horizon Hotel</h1>
+    <p class="tagline">Welcome to a better hospitality experience</p>
+    <p>Powered by SmartTap</p>
+  </header>
+
+  <div class="hero">
+    <h2>Welcome, Guest!</h2>
+    <p>Everything you need during your stay, in one place.</p>
+  </div>
+
+  <main class="container">
+
+    <section class="section">
+      <h2>Our Rooms</h2>
+      <div class="item">
+        <strong>Standard Room</strong>
+        <p>Comfortable accommodation with essential facilities.</p>
+      </div>
+      <div class="item">
+        <strong>Deluxe Room</strong>
+        <p>Enjoy extra comfort and beautiful surroundings.</p>
+      </div>
+      <div class="item">
+        <strong>Executive Suite</strong>
+        <p>A spacious room for a premium experience.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Restaurant Menu</h2>
+      <div class="item">
+        <strong>Breakfast</strong>
+        <p>Fresh breakfast options.</p>
+      </div>
+      <div class="item">
+        <strong>Lunch</strong>
+        <p>Delicious meals prepared by our kitchen.</p>
+      </div>
+      <div class="item">
+        <strong>Drinks</strong>
+        <p>Refreshments and hot beverages.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Hotel Services</h2>
+      <p>• Free Wi-Fi</p>
+      <p>• Room service</p>
+      <p>• Conference facilities</p>
+      <p>• Laundry services</p>
+      <p>• Restaurant and bar</p>
+    </section>
+
+    <section class="section">
+      <h2>Contact Reception</h2>
+      <p>Need assistance? Contact our reception team.</p>
+      <a class="button" href="tel:+250000000000">
+        Call Reception
+      </a>
+      <a class="button"
+         href="https://wa.me/250000000000">
+        WhatsApp
+      </a>
+      <p style="margin-top:12px">
+        Replace the example phone number with the hotel's real number.
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Grand Horizon Hotel</p>
+    <p>SmartTap — Tap. Connect. Experience.</p>
+  </footer>
+
+</body>
+</html>
