@@ -1,0 +1,738 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101d32">
+
+  <title>Grand Horizon Hotel | SmartTap</title>
+
+  <meta name="description" content="Welcome to Grand Horizon Hotel. Explore our rooms, restaurant, hotel services and digital guest experience powered by SmartTap.">
+
+  <style>
+    :root {
+      --navy: #101d32;
+      --navy-light: #1c304c;
+      --gold: #d6ad61;
+      --cream: #f7f5ef;
+      --white: #ffffff;
+      --text: #253044;
+      --muted: #777f8b;
+      --green: #218b61;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+    }
+
+    .topbar {
+      background: var(--navy);
+      color: white;
+      text-align: center;
+      padding: 9px 15px;
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    header {
+      background: var(--navy);
+      color: white;
+      padding: 17px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid #ffffff20;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: var(--gold);
+    }
+
+    nav {
+      display: flex;
+      gap: 19px;
+      font-size: 13px;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    .hero {
+      min-height: 480px;
+      padding: 75px 7%;
+      display: flex;
+      align-items: center;
+      color: white;
+      background:
+        linear-gradient(90deg, #101d32f2, #101d32a0),
+        linear-gradient(135deg, #304a65, #14243b 65%, #80643a);
+    }
+
+    .hero-content {
+      max-width: 650px;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      letter-spacing: 3px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 7vw, 65px);
+      line-height: 1.12;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      color: #e1e6ed;
+      font-size: 16px;
+      max-width: 520px;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 13px 23px;
+      border: none;
+      border-radius: 7px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      opacity: .9;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: white;
+      margin-left: 8px;
+    }
+
+    section {
+      padding: 65px 7%;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .section-heading small {
+      color: #a47a35;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .section-heading h2 {
+      font-size: 30px;
+      color: var(--navy);
+      margin-top: 7px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .welcome-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .info-card {
+      background: white;
+      padding: 27px;
+      border-radius: var(--radius);
+      box-shadow: 0 5px 22px #15233b0b;
+    }
+
+    .info-card .emoji {
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    .info-card h3 {
+      color: var(--navy);
+      margin-bottom: 7px;
+    }
+
+    .info-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .dark-section {
+      background: var(--navy);
+      color: white;
+    }
+
+    .dark-section .section-heading h2 {
+      color: white;
+    }
+
+    .dark-section .section-heading p {
+      color: #b9c4d3;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .menu-item {
+      background: white;
+      color: var(--text);
+      padding: 23px;
+      border-radius: 13px;
+    }
+
+    .menu-item h3 {
+      color: var(--navy);
+      font-size: 17px;
+    }
+
+    .menu-item p {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 7px 0 13px;
+    }
+
+    .price {
+      color: #9a702d;
+      font-weight: bold;
+      font-size: 17px;
+    }
+
+    .order-btn {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 8px 14px;
+      background: var(--navy);
+      color: white;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .service-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 25px;
+      border: 1px solid #e9e6de;
+    }
+
+    .service-card h3 {
+      color: var(--navy);
+      margin: 10px 0;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .request-box {
+      background: white;
+      border-radius: var(--radius);
+      padding: 30px;
+      max-width: 650px;
+      margin: auto;
+      box-shadow: 0 5px 25px #15233b10;
+    }
+
+    .request-box label {
+      display: block;
+      margin: 13px 0 5px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .request-box input,
+    .request-box select,
+    .request-box textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #d8dce2;
+      border-radius: 7px;
+      outline: none;
+      background: #fff;
+    }
+
+    .request-box input:focus,
+    .request-box select:focus,
+    .request-box textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .request-box button {
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .contact-card {
+      background: white;
+      text-align: center;
+      padding: 25px;
+      border-radius: var(--radius);
+    }
+
+    .contact-card h3 {
+      color: var(--navy);
+      margin: 8px 0;
+    }
+
+    .contact-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    footer {
+      background: #0a1424;
+      color: #c2cad4;
+      text-align: center;
+      padding: 35px 15px;
+      font-size: 13px;
+    }
+
+    footer strong {
+      color: var(--gold);
+    }
+
+    .powered {
+      margin-top: 15px;
+      border-top: 1px solid #ffffff20;
+      padding-top: 15px;
+      color: #aab5c3;
+    }
+
+    @media (max-width: 750px) {
+      header {
+        flex-wrap: wrap;
+      }
+
+      nav {
+        width: 100%;
+        overflow-x: auto;
+        padding: 5px 0;
+        gap: 16px;
+      }
+
+      nav a {
+        white-space: nowrap;
+      }
+
+      .hero {
+        min-height: 420px;
+      }
+
+      .welcome-grid,
+      .menu-grid,
+      .service-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 48px 6%;
+      }
+
+      .btn-outline {
+        margin: 10px 0 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="topbar">
+    WELCOME TO GRAND HORIZON HOTEL · KIGALI, RWANDA
+  </div>
+
+  <header>
+    <div class="logo">GRAND <span>HORIZON</span></div>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#menu">Restaurant</a>
+      <a href="#services">Services</a>
+      <a href="#request">Request</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="eyebrow">YOUR COMFORT IS OUR PRIORITY</div>
+
+        <h1>Experience Comfort. Experience Excellence.</h1>
+
+        <p>
+          Welcome to Grand Horizon Hotel. Discover our hospitality,
+          explore our restaurant and access hotel services from
+          the convenience of your phone.
+        </p>
+
+        <a href="#menu" class="btn">Explore Our Menu</a>
+        <a href="#services" class="btn btn-outline">Hotel Services</a>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-heading">
+        <small>WELCOME</small>
+        <h2>Your Stay, Made Special</h2>
+        <p>Everything you need, conveniently in one place.</p>
+      </div>
+
+      <div class="welcome-grid">
+
+        <div class="info-card">
+          <div class="emoji">🛏️</div>
+          <h3>Comfortable Rooms</h3>
+          <p>Enjoy a relaxing stay in our comfortable accommodation.</p>
+        </div>
+
+        <div class="info-card">
+          <div class="emoji">🍽️</div>
+          <h3>Restaurant</h3>
+          <p>Explore our food and drinks selection and request an order.</p>
+        </div>
+
+        <div class="info-card">
+          <div class="emoji">✨</div>
+          <h3>Guest Experience</h3>
+          <p>Access hotel information and send service requests easily.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="dark-section" id="menu">
+      <div class="section-heading">
+        <small>FOOD & DRINKS</small>
+        <h2>Our Restaurant Menu</h2>
+        <p>Explore some sample dishes from our demonstration menu.</p>
+      </div>
+
+      <div class="menu-grid">
+
+        <div class="menu-item">
+          <h3>Grilled Chicken</h3>
+          <p>Delicious grilled chicken served with a side dish.</p>
+          <div class="price">RWF 8,000</div>
+          <a class="order-btn" href="#request"
+             onclick="selectRequest('Food order: Grilled Chicken')">Order</a>
+        </div>
+
+        <div class="menu-item">
+          <h3>Beef Brochettes</h3>
+          <p>Traditional-style beef skewers.</p>
+          <div class="price">RWF 5,000</div>
+          <a class="order-btn" href="#request"
+             onclick="selectRequest('Food order: Beef Brochettes')">Order</a>
+        </div>
+
+        <div class="menu-item">
+          <h3>Fish Fillet</h3>
+          <p>Prepared fish served with your choice of side.</p>
+          <div class="price">RWF 9,000</div>
+          <a class="order-btn" href="#request"
+             onclick="selectRequest('Food order: Fish Fillet')">Order</a>
+        </div>
+
+        <div class="menu-item">
+          <h3>Fresh Juice</h3>
+          <p>A refreshing fruit juice.</p>
+          <div class="price">RWF 3,000</div>
+          <a class="order-btn" href="#request"
+             onclick="selectRequest('Drink order: Fresh Juice')">Order</a>
+        </div>
+
+        <div class="menu-item">
+          <h3>Mineral Water</h3>
+          <p>Refreshing bottled drinking water.</p>
+          <div class="price">RWF 1,000</div>
+          <a class="order-btn" href="#request"
+             onclick="selectRequest('Drink order: Mineral Water')">Order</a>
+        </div>
+
+        <div class="menu-item">
+          <h3>Breakfast</h3>
+          <p>Enjoy a delicious breakfast selection.</p>
+          <div class="price">RWF 6,000</div>
+          <a class="order-btn" href="#request"
+             onclick="selectRequest('Food order: Breakfast')">Order</a>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="section-heading">
+        <small>GUEST FACILITIES</small>
+        <h2>Hotel Services</h2>
+        <p>Find the services you need during your stay.</p>
+      </div>
+
+      <div class="service-grid">
+
+        <div class="service-card">
+          <div class="emoji">🛎️</div>
+          <h3>Room Service</h3>
+          <p>Request food, drinks and other available room services.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="emoji">🧹</div>
+          <h3>Housekeeping</h3>
+          <p>Send a housekeeping or room cleaning request.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="emoji">🚕</div>
+          <h3>Transport</h3>
+          <p>Contact reception to ask about transport arrangements.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="emoji">📶</div>
+          <h3>Wi-Fi Information</h3>
+          <p>Contact reception for the hotel's guest Wi-Fi information.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="emoji">🧺</div>
+          <h3>Laundry</h3>
+          <p>Ask reception about laundry services and availability.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="emoji">☎️</div>
+          <h3>Reception</h3>
+          <p>Send a message to reception whenever you need assistance.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="request" class="dark-section">
+      <div class="section-heading">
+        <small>WE ARE HERE TO HELP</small>
+        <h2>Make a Service Request</h2>
+        <p>Fill in your request and send it to hotel reception.</p>
+      </div>
+
+      <div class="request-box">
+
+        <form id="requestForm">
+
+          <label for="guestName">Your Name</label>
+          <input id="guestName" type="text"
+                 placeholder="Enter your name" required>
+
+          <label for="roomNumber">Room Number</label>
+          <input id="roomNumber" type="text"
+                 placeholder="Enter your room number" required>
+
+          <label for="requestType">Request Type</label>
+          <select id="requestType" required>
+            <option value="">Choose a service</option>
+            <option>Food Order</option>
+            <option>Drink Order</option>
+            <option>Housekeeping</option>
+            <option>Laundry</option>
+            <option>Transport</option>
+            <option>Other Assistance</option>
+          </select>
+
+          <label for="requestDetails">Request Details</label>
+          <textarea id="requestDetails" rows="4"
+                    placeholder="Describe what you need..."
+                    required></textarea>
+
+          <button type="submit" class="btn">
+            Send Request to Reception
+          </button>
+
+        </form>
+
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-heading">
+        <small>GET IN TOUCH</small>
+        <h2>Contact Our Hotel</h2>
+        <p>Our reception team is ready to assist you.</p>
+      </div>
+
+      <div class="contact-grid">
+
+        <div class="contact-card">
+          <div class="emoji">☎️</div>
+          <h3>Telephone</h3>
+          <p>Contact hotel reception by phone.</p>
+        </div>
+
+        <div class="contact-card">
+          <div class="emoji">💬</div>
+          <h3>WhatsApp</h3>
+          <p>Send your questions and requests to reception.</p>
+        </div>
+
+        <div class="contact-card">
+          <div class="emoji">📍</div>
+          <h3>Location</h3>
+          <p>Kigali, Rwanda</p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <h3>GRAND HORIZON HOTEL</h3>
+    <p>Comfort, hospitality and excellent guest experiences.</p>
+
+    <div class="powered">
+      Digital guest experience powered by
+      <strong>SMARTTAP</strong>
+      <br>
+      Tap. Connect. Experience.
+    </div>
+
+    <p style="margin-top:15px">
+      © <span id="year"></span> Grand Horizon Hotel.
+      Demonstration website.
+    </p>
+  </footer>
+
+  <script>
+
+    // HOTEL RECEPTION WHATSAPP NUMBER
+    // Replace this demonstration number with the real hotel number.
+    const HOTEL_WHATSAPP = "250000000000";
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    function selectRequest(item) {
+      document.getElementById("requestDetails").value = item;
+      document.getElementById("requestType").value =
+        item.startsWith("Food") ? "Food Order" : "Drink Order";
+    }
+
+    document.getElementById("requestForm").addEventListener(
+      "submit",
+      function(event) {
+
+        event.preventDefault();
+
+        const name =
+          document.getElementById("guestName").value.trim();
+
+        const room =
+          document.getElementById("roomNumber").value.trim();
+
+        const type =
+          document.getElementById("requestType").value;
+
+        const details =
+          document.getElementById("requestDetails").value.trim();
+
+        if (!name || !room || !type || !details) {
+          alert("Please complete all the fields.");
+          return;
+        }
+
+        const message =
+          "Hello Grand Horizon Hotel Reception.%0A%0A" +
+          "Guest name: " + encodeURIComponent(name) + "%0A" +
+          "Room number: " + encodeURIComponent(room) + "%0A" +
+          "Request: " + encodeURIComponent(type) + "%0A" +
+          "Details: " + encodeURIComponent(details);
+
+        const whatsappURL =
+          "https://wa.me/" + HOTEL_WHATSAPP +
+          "?text=" + message;
+
+        if (HOTEL_WHATSAPP === "250000000000") {
+          alert(
+            "This is a demonstration number. Replace HOTEL_WHATSAPP " +
+            "in the code with the real hotel's WhatsApp number " +
+            "to activate reception messaging."
+          );
+          return;
+        }
+
+        window.open(whatsappURL, "_blank");
+      }
+    );
+
+  </script>
+
+</body>
+</html>
