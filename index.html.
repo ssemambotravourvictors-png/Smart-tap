@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartTap | Grand Horizon Hotel</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f7fa;
+  color: #222;
+  line-height: 1.6;
+}
+
+header {
+  background: #102c46;
+  color: white;
+  padding: 22px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 32px;
+  letter-spacing: 2px;
+}
+
+header p {
+  color: #d4e4f0;
+}
+
+.hero {
+  background: linear-gradient(135deg, #102c46, #246b82);
+  color: white;
+  text-align: center;
+  padding: 65px 20px;
+}
+
+.hero h2 {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.hero p {
+  margin-bottom: 22px;
+}
+
+button {
+  background: #d6a84b;
+  border: none;
+  padding: 13px 22px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  color: #102c46;
+}
+
+section {
+  padding: 35px 20px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+h2.section-title {
+  text-align: center;
+  color: #102c46;
+  margin-bottom: 25px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px #00000012;
+}
+
+.card h3 {
+  color: #17617a;
+  margin-bottom: 10px;
+}
+
+.card button {
+  margin-top: 15px;
+}
+
+.contact {
+  background: #e5edf3;
+  text-align: center;
+  border-radius: 10px;
+}
+
+footehere<!DOCTYPE html>
